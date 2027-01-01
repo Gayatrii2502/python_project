@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Pizza Delicious Shop</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ff9a56;
+            --accent-yellow: #ffc93c;
+            --bg-cream: #fffdf5;
+            --text-dark: #2d2d2d;
+            --text-light: #777777;
+            --shadow-soft: 0 10px 40px rgba(255, 107, 107, 0.15);
+            --shadow-card: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+        img { max-width: 100%; height: auto; }
+
+        /* --- Utility --- */
+        .section-padding { padding: 80px 0; }
+        
+        /* --- Buttons --- */
+        .btn-custom {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            transition: 0.4s;
+        }
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+            color: #fff;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            padding: 20px 0;
+            transition: 0.4s;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 253, 245, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+        .navbar-brand {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+        .navbar-brand small {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.5rem;
+            display: block;
+            line-height: 0;
+            color: var(--text-light);
+        }
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #fff0e6 0%, #fff 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        .shape-1 { width: 400px; height: 400px; background: var(--primary-color); top: -100px; right: -100px; }
+        .shape-2 { width: 200px; height: 200px; background: var(--accent-yellow); bottom: 50px; left: 50px; }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .hero-img {
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 30px 20px rgba(0,0,0,0.15));
+            max-height: 500px;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- About Section --- */
+        .about-section img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* --- Stats Section --- */
+        .stats-section {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            position: relative;
+        }
+        .stat-item h2 { color: #fff; font-size: 3rem; }
+        .stat-item p { color: rgba(255,255,255,0.8); }
+
+        /* --- Service Cards --- */
+        .service-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: 0.4s;
+            border-bottom: 5px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--primary-color);
+        }
+        .service-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, #fff0e6, #fff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Menu Cards --- */
+        .menu-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid #eee;
+            height: 100%;
+        }
+        .menu-card:hover {
+            box-shadow: var(--shadow-soft);
+            transform: scale(1.02);
+        }
+        .menu-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+        }
+        .menu-img-wrapper img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .menu-card:hover .menu-img-wrapper img { transform: scale(1.1); }
+        
+        .menu-body { padding: 20px; position: relative; }
+        .menu-price {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* --- Order Form --- */
+        .order-form-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .order-form-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+        }
+        .form-control {
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: linear-gradient(45deg, #2d2d2d, #1a1a1a);
+            color: #ccc;
+        }
+        footer h5 { color: var(--secondary-color); margin-bottom: 25px; font-family: 'Fredoka One'; }
+        footer a { color: #aaa; transition: 0.3s; }
+        footer a:hover { color: var(--primary-color); }
+
+        /* Scroll to Top */
+        #scrollToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: var(--shadow-soft);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-section { min-height: 600px; padding-top: 100px; }
+        }
+    </style>
+  </head>
+  <body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-pizza-slice text-warning me-2"></i>Pizza
+                <small>Delicious</small>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#orderform">Order Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="/login" class="btn btn-custom btn-sm py-2 px-4">Log In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        
+        <div class="container position-relative">
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 order-2 order-lg-1 text-center text-lg-start">
+                                <div class="hero-content" data-aos="fade-right">
+                                    <span class="hero-subtitle">Delicious & Fresh</span>
+                                    <h1 class="hero-title">Authentic Italian Cuisine</h1>
+                                    <p class="lead mb-4">Experience the rich flavors of Italy with our handcrafted pizzas made from fresh ingredients and traditional recipes.</p>
+                                    <a href="#orderform" class="btn btn-custom me-2">Order Now</a>
+                                    <a href="#menu" class="btn btn-outline-custom">View Menu</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center" data-aos="fade-left">
+                                <img src="{{ url_for('static', filename='images/bg_1.png') }}" class="hero-img img-fluid" alt="Pizza">
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding bg-white" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <img src="{{ url_for('static', filename='images/about.jpg') }}" class="img-fluid shadow" alt="About Us">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="ps-lg-5">
+                        <span class="text-primary fw-bold text-uppercase">Welcome</span>
+                        <h2 class="mb-4 mt-2">Welcome to Pizza Delicious</h2>
+                        <p>At Pizza Delicious, we bring you the finest flavors of Italy with a modern twist. Our handcrafted pizzas are made with the freshest ingredients, a crispy thin crust, and premium toppings to ensure every bite is a taste of perfection.</p>
+                        <p>From classic Margherita to gourmet specialties, our menu is designed to satisfy every pizza lover. Whether you're dining in or ordering for a cozy night at home, we guarantee a delicious experience.</p>
+                        <p class="fw-bold text-dark">Join us and indulge in the ultimate pizza experience where quality meets passion!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section py-5 text-center text-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-lg-3" data-aos="zoom-in">
+                    <div class="stat-item">
+                        <i class="fas fa-store fa-2x mb-3"></i>
+                        <h2 class="counter">10</h2>
+                        <p class="mb-0">Pizza Branches</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-item">
+                        <i class="fas fa-award fa-2x mb-3"></i>
+                        <h2 class="counter">34</h2>
+                        <p class="mb-0">Number of Awards</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-item">
+                        <i class="fas fa-smile fa-2x mb-3"></i>
+                        <h2 class="counter">10567</h2>
+                        <p class="mb-0">Happy Customers</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-item">
+                        <i class="fas fa-utensils fa-2x mb-3"></i>
+                        <h2 class="counter">80</h2>
+                        <p class="mb-0">Staff</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Our Services</h2>
+                <p class="text-muted">At Pizza Delicious, we ensure that every pizza experience is unforgettable.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="service-card h-100">
+                        <div class="service-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h5>Healthy Ingredients</h5>
+                        <p class="text-muted small">We use only the freshest ingredients, handpicked to create delicious and nutritious pizzas.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card h-100">
+                        <div class="service-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <h5>Fast Delivery</h5>
+                        <p class="text-muted small">Enjoy piping hot pizza delivered to your doorstep in no time! Guaranteed fast service.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card h-100">
+                        <div class="service-icon">
+                            <i class="fas fa-pizza-slice"></i>
+                        </div>
+                        <h5>Authentic Recipes</h5>
+                        <p class="text-muted small">Our pizzas are made with traditional Italian recipes for an unforgettable taste.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section-padding bg-white" id="menu">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Hot Pizza Meals</h2>
+                <p class="text-muted">Indulge in our handcrafted pizzas made with the finest ingredients.</p>
+            </div>
+
+            <div class="row">
+                <!-- Pizza 1 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/pizza-1.jpg') }}" alt="Italian Pizza">
+                        </div>
+                        <div class="menu-body">
+                            <span class="menu-price">₹240</span>
+                            <h5>Italian Pizza</h5>
+                            <p class="text-muted small">Classic delight with rich tomato sauce, fresh basil, and mozzarella.</p>
+                            <a href="#orderform" class="btn btn-outline-custom btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 2 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/pizza-2.jpg') }}" alt="Greek Pizza">
+                        </div>
+                        <div class="menu-body">
+                            <span class="menu-price">₹280</span>
+                            <h5>Greek Pizza</h5>
+                            <p class="text-muted small">Mediterranean twist with feta cheese, black olives, and crispy crust.</p>
+                            <a href="#orderform" class="btn btn-outline-custom btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 3 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/pizza-3.jpg') }}" alt="Caucasian Pizza">
+                        </div>
+                        <div class="menu-body">
+                            <span class="menu-price">₹220</span>
+                            <h5>Caucasian Pizza</h5>
+                            <p class="text-muted small">Flavorful spicy meats, tangy sauces, and cheesy topping.</p>
+                            <a href="#orderform" class="btn btn-outline-custom btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/pizza-4.jpg') }}" alt="American Pizza">
+                        </div>
+                        <div class="menu-body">
+                            <span class="menu-price">₹310</span>
+                            <h5>American Pizza</h5>
+                            <p class="text-muted small">Hearty pizza loaded with cheese and pepperoni.</p>
+                            <a href="#orderform" class="btn btn-outline-custom btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 5 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/pizza-5.jpg') }}" alt="Tomato Pie">
+                        </div>
+                        <div class="menu-body">
+                            <span class="menu-price">₹370</span>
+                            <h5>Tomato Pie</h5>
+                            <p class="text-muted small">Unique tangy pizza with slow-cooked tomato sauce and herbs.</p>
+                            <a href="#orderform" class="btn btn-outline-custom btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 6 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/pizza-6.jpg') }}" alt="Margherita">
+                        </div>
+                        <div class="menu-body">
+                            <span class="menu-price">₹450</span>
+                            <h5>Margherita</h5>
+                            <p class="text-muted small">Simple yet delicious with fresh tomatoes and basil.</p>
+                            <a href="#orderform" class="btn btn-outline-custom btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="section-padding" id="orderform" style="background: linear-gradient(135deg, #fff0e6 0%, #fff 100%);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <h2>Order Now</h2>
+                        <p class="text-muted">Get your favorite pizza delivered hot and fresh!</p>
+                    </div>
+                    <div class="order-form-wrapper" data-aos="fade-up">
+                        <form method="POST" action="/">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Mobile</label>
+                                    <input type="text" name="mobile" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Select Pizza</label>
+                                    <select name="coffee" id="coffee-select" class="form-select" required>
+                                        <option disabled selected>Choose your favorite</option>
+                                        <option value="Italian Pizza" data-price="240">Italian Pizza - ₹240</option>
+                                        <option value="Greek Pizza" data-price="280">Greek Pizza - ₹280</option>
+                                        <option value="Caucasian Pizza" data-price="220">Caucasian Pizza - ₹220</option>
+                                        <option value="American Pizza" data-price="310">American Pizza - ₹310</option>
+                                        <option value="Tomato Pie" data-price="370">Tomato Pie - ₹370</option>
+                                        <option value="Margherita" data-price="450">Margherita - ₹450</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Quantity</label>
+                                    <input type="number" name="quantity" id="quantity" class="form-control" placeholder="1" min="1" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Total Bill</label>
+                                    <input type="text" id="total-price" class="form-control fw-bold text-success" placeholder="₹ 0" readonly>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Address</label>
+                                    <input type="text" name="table" class="form-control" placeholder="Delivery Address" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea name="message" class="form-control" rows="2" placeholder="Special instructions..."></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-custom btn-lg">Place Order</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="text-white mb-3" style="font-family: 'Fredoka One';">Pizza Delicious</h3>
+                    <p>From classic Margherita to gourmet specialties, our menu is designed to satisfy every pizza lover.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Cooked</a></li>
+                        <li><a href="#">Deliver</a></li>
+                        <li><a href="#">Quality Foods</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Jalgoan, Maharashtra</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 777787622</li>
+                        <li><i class="fas fa-envelope me-2"></i> pizzadelicious@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center py-3">
+                <p class="mb-0 text-white-50">&copy; 2025 Pizza Delicious. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div id="scrollToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init();
+
+        // Hero Slider
+        const heroSwiper = new Swiper('.hero-swiper', {
+            loop: true,
+            autoplay: { delay: 5000 },
+            effect: 'fade',
+            pagination: { el: ".swiper-pagination", clickable: true },
+        });
+
+        // Navbar Scroll
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 50) {
+                $('.navbar').addClass('scrolled');
+            } else {
+                $('.navbar').removeClass('scrolled');
+            }
+        });
+
+        // Order Form Logic
+        const coffeeSelect = document.getElementById('coffee-select');
+        const quantityInput = document.getElementById('quantity');
+        const totalPriceInput = document.getElementById('total-price');
+    
+        function calculateTotal() {
+            const price = parseInt(coffeeSelect.selectedOptions[0]?.dataset.price || 0);
+            const quantity = parseInt(quantityInput.value || 0);
+            const total = price * quantity;
+            totalPriceInput.value = `₹ ${total}`;
+        }
+    
+        coffeeSelect.addEventListener('change', calculateTotal);
+        quantityInput.addEventListener('input', calculateTotal);
+
+        // Simple Counter Animation
+        $('.counter').each(function() {
+            var $this = $(this);
+            jQuery({ Counter: 0 }).animate({ Counter: $this.text() }, {
+                duration: 2000,
+                easing: 'swing',
+                step: function () {
+                    $this.text(Math.ceil(this.Counter));
+                }
+            });
+        });
+
+        // Scroll to Top
+        const scrollBtn = document.getElementById('scrollToTop');
+        window.onscroll = () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollBtn.style.display = "flex";
+            } else {
+                scrollBtn.style.display = "none";
+            }
+        };
+        scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    </script>
+  </body>
+</html>
